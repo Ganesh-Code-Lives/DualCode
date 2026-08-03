@@ -12,7 +12,16 @@ dotenv.config();
 
 const app = express();
 const server = http.createServer(app);
-const CORS_ORIGINS = ['http://localhost:5173', 'http://localhost:5174', 'http://localhost:5175', 'http://127.0.0.1:5173', 'http://127.0.0.1:5174', 'http://127.0.0.1:5175'];
+const CORS_ORIGINS = [
+  'http://localhost:5173',
+  'http://localhost:5174',
+  'http://localhost:5175',
+  'http://127.0.0.1:5173',
+  'http://127.0.0.1:5174',
+  'http://127.0.0.1:5175',
+  // Production frontend URL from environment variable (e.g. https://algo-arena.vercel.app)
+  ...(process.env.FRONTEND_URL ? [process.env.FRONTEND_URL] : []),
+];
 
 const io = new Server(server, {
   cors: { origin: CORS_ORIGINS, methods: ['GET', 'POST'], credentials: true },

@@ -38,7 +38,7 @@ function getMockReply(msg: string): string {
 }
 
 export default function BattleResult() {
-  const { id } = useParams<{ id: string }>();
+  const { id: _id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const chatEndRef = useRef<HTMLDivElement>(null);
 

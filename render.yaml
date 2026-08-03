@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: codeduel-backend
+    name: algoarena-backend
     env: node
     rootDir: backend
     buildCommand: npm install && npm run build
@@ -11,8 +11,10 @@ services:
       - key: NODE_ENV
         value: production
       - key: MONGO_URI
-        sync: false
+        sync: false        # Set in Render dashboard → MongoDB Atlas URI
       - key: REDIS_URL
-        sync: false
+        sync: false        # Set in Render dashboard → Upstash Redis URL
       - key: JWT_SECRET
-        sync: false
+        sync: false        # Set in Render dashboard → a strong random secret
+      - key: FRONTEND_URL
+        sync: false        # Set in Render dashboard → your Vercel frontend URL (e.g. https://algo-arena.vercel.app)

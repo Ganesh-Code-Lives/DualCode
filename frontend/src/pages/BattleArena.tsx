@@ -38,7 +38,7 @@ export default function BattleArena() {
   }, [token, navigate, id]);
 
   // ─── Problem (from sessionStorage or default) ────────────────────────────
-  const [problem, setProblem] = useState<Problem>(() => {
+  const [problem, _setProblem] = useState<Problem>(() => {
     try {
       const stored = sessionStorage.getItem('battleProblem');
       if (stored) return JSON.parse(stored);

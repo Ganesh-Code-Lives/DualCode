@@ -289,7 +289,7 @@ export default function Dashboard() {
               
               {/* Progress Steps */}
               <div className="flex border-b border-white/10">
-                {[{ label: '1. Paste Problem', key: 'paste' }, { label: '2. Configure', key: 'config' }].map((s, i) => (
+                {[{ label: '1. Paste Problem', key: 'paste' }, { label: '2. Configure', key: 'config' }].map((s, _i) => (
                   <div key={s.key} className={`flex-1 py-3 text-center text-xs font-bold uppercase tracking-wider transition-colors ${step === s.key ? 'text-primary border-b-2 border-primary' : 'text-gray-500'}`}>
                     {s.label}
                   </div>
